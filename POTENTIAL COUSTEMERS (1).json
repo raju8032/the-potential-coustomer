@@ -1,0 +1,383 @@
+{
+  "name": "POTENTIAL COUSTEMERS",
+  "nodes": [
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1OWXRlIqjjlJojztH_c-2RvvblOUIqUpH0iP4nIygjFo",
+          "mode": "list",
+          "cachedResultName": "POTENTIAL_COUSTERMER",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1OWXRlIqjjlJojztH_c-2RvvblOUIqUpH0iP4nIygjFo/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1OWXRlIqjjlJojztH_c-2RvvblOUIqUpH0iP4nIygjFo/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "id ",
+              "lookupValue": "={{ $json.id }}"
+            },
+            {
+              "lookupColumn": "BUDGET ",
+              "lookupValue": "={{ $json.bugdet }}"
+            },
+            {
+              "lookupColumn": "NUMBER ",
+              "lookupValue": "={{ $json.number }}"
+            },
+            {
+              "lookupColumn": "NAME ",
+              "lookupValue": "={{ $json.name }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        240,
+        144
+      ],
+      "id": "62da6c07-5b09-4741-87fc-7a34b222996b",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Nkd98gSltiKPnf03",
+          "name": "Google Sheets account 5"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "https://namsor.app/api-documentation/gender-api/",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "name",
+              "value": "={{ $json.name }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        448,
+        0
+      ],
+      "id": "3c32fc72-34dc-4f51-aaaf-48169dab5b76",
+      "name": "gender"
+    },
+    {
+      "parameters": {
+        "url": "https://namsor.app/api-documentation/country-of-residence/",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "name",
+              "value": "={{ $('On form submission').item.json.name }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        640,
+        0
+      ],
+      "id": "0488a9b0-04e1-4997-971f-8e9e578e9579",
+      "name": "nationality"
+    },
+    {
+      "parameters": {
+        "url": "https://labs.everypixel.com/age-recognition",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "name",
+              "value": "={{ $('On form submission').item.json.name }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        832,
+        16
+      ],
+      "id": "3f07ef83-f02b-4f72-ab93-f41704d7d967",
+      "name": "age"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1OWXRlIqjjlJojztH_c-2RvvblOUIqUpH0iP4nIygjFo",
+          "mode": "list",
+          "cachedResultName": "POTENTIAL_COUSTERMER",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1OWXRlIqjjlJojztH_c-2RvvblOUIqUpH0iP4nIygjFo/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1OWXRlIqjjlJojztH_c-2RvvblOUIqUpH0iP4nIygjFo/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "id ": "={{ $('On form submission').item.json.id }}",
+            "NAME ": "={{ $('On form submission').item.json.name }}",
+            "NUMBER ": "={{ $('On form submission').item.json.number }}",
+            "BUDGET ": "={{ $('On form submission').item.json.bugdet }}",
+            "GENDER ": "={{ $('gender').item.json.gender }}",
+            "AGE": "={{ $json.age }}"
+          },
+          "matchingColumns": [
+            "id "
+          ],
+          "schema": [
+            {
+              "id": "id ",
+              "displayName": "id ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "NAME ",
+              "displayName": "NAME ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "NUMBER ",
+              "displayName": "NUMBER ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "BUDGET ",
+              "displayName": "BUDGET ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "GENDER ",
+              "displayName": "GENDER ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "NATIONALITY ",
+              "displayName": "NATIONALITY ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "AGE",
+              "displayName": "AGE",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1040,
+        0
+      ],
+      "id": "10a14488-2342-4c1e-8cbe-55e515d90938",
+      "name": "Append or update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Nkd98gSltiKPnf03",
+          "name": "Google Sheets account 5"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "rajathsaisofficial@gmail.com",
+        "subject": "new client ",
+        "message": "=hey rajath\n\na new {{ $json['NAME '] }} has signed up below are the details \n\nid : {{ $json['id '] }}\nnumber :{{ $json['NUMBER '] }}\nbudget :{{ $json['BUDGET '] }}\ngender :{{ $json['GENDER '] }}\nage :{{ $json.AGE }}\nnationality : {{ $json['NATIONALITY '] }}\ndo make sure to connect him throuh {{ $json['NUMBER '] }}\n\nthanku ",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        1248,
+        0
+      ],
+      "id": "9c02020b-f8ca-49b2-be1b-ce89e6b2dd9f",
+      "name": "Send a message",
+      "webhookId": "39110fd4-fb9c-4e16-812a-b8988653f28d",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "xvxwoffZNX3PPFDm",
+          "name": "Gmail account 5"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "formTitle": "Contact us ",
+        "formDescription": "We'll get back to you soon ",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "name"
+            },
+            {
+              "fieldLabel": "id",
+              "fieldType": "number"
+            },
+            {
+              "fieldLabel": "number"
+            },
+            {
+              "fieldLabel": "bugdet"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        92.15207118412572,
+        0
+      ],
+      "id": "f9057631-7cfb-4bf6-ba54-2b9a18e03f3e",
+      "name": "On form submission",
+      "webhookId": "5a3db18e-9cf3-4c70-b6a6-53ebd202fccf"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Get row(s) in sheet": {
+      "main": [
+        []
+      ]
+    },
+    "gender": {
+      "main": [
+        [
+          {
+            "node": "nationality",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "nationality": {
+      "main": [
+        [
+          {
+            "node": "age",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "age": {
+      "main": [
+        [
+          {
+            "node": "Append or update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append or update row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "gender",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "90984dd5-c417-487c-b537-dcd5770c2d90",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "5c40219cea50e2d2ee2caa108cd1e26edc42aac4e481957168e8373f27ea6e92"
+  },
+  "id": "bEKPzxYyDaxzMnWK",
+  "tags": []
+}
